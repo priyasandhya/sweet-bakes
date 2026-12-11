@@ -1,0 +1,60 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Dashboard{% endblock %} · Sweet Bakes Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="{% static 'dashboard/dashboard.css' %}">
+</head>
+<body>
+{% block body %}
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a href="{% url 'dashboard:home' %}" class="brand"><i class="fa-solid fa-cake-candles"></i> Sweet Bakes <small>Admin</small></a>
+      <nav>
+        <a href="{% url 'dashboard:home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+        <a href="{% url 'dashboard:product-create' %}" class="{% if request.resolver_match.url_name == 'product-create' %}active{% endif %}"><i class="fa-solid fa-circle-plus"></i> Add product</a>
+        <a href="{% url 'home' %}" target="_blank"><i class="fa-solid fa-store"></i> View website <i class="fa-solid fa-arrow-up-right-from-square tiny"></i></a>
+        <a href="{% url 'admin:index' %}" target="_blank"><i class="fa-solid fa-screwdriver-wrench"></i> Django admin <i class="fa-solid fa-arrow-up-right-from-square tiny"></i></a>
+      </nav>
+      <div class="sidebar-user">
+        <span class="avatar">{{ user.get_username|first|upper }}</span>
+        <div><strong>{{ user.get_username }}</strong><small>Administrator</small></div>
+        <form method="post" action="{% url 'dashboard:logout' %}">{% csrf_token %}
+          <button class="icon-btn" title="Log out" aria-label="Log out"><i class="fa-solid fa-right-from-bracket"></i></button>
+        </form>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+        <div>
+          <h1>{% block heading %}{% endblock %}</h1>
+          <p class="sub">{% block subheading %}{% endblock %}</p>
+        </div>
+        <div class="topbar-actions">{% block actions %}{% endblock %}</div>
+      </header>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+{% endblock %}
+
+  {% if messages %}
+  <div class="toasts">
+    {% for message in messages %}
+      <div class="toast {{ message.tags }}"><i class="fa-solid {% if message.tags == 'success' %}fa-circle-check{% elif message.tags == 'error' %}fa-circle-exclamation{% else %}fa-circle-info{% endif %}"></i> {{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <script>
+    // hide toast messages after a few seconds
+    document.querySelectorAll('.toast').forEach((t, i) => setTimeout(() => t.classList.add('out'), 3500 + i * 300));
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

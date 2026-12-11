@@ -1,0 +1,7 @@
+# Only the Sweet Bakes project is tracked; my older practice pages stay local
+/*
+!/.gitignore
+!/README.md
+!/sweet-bakes/
+!/sweet-bakes-backend/
+.claude/

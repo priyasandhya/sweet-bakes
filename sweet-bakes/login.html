@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Signup | Sweet Bakes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="login">
+
+  <main class="auth-page" id="authPage">
+    <div class="auth-scene reveal reveal-zoom">
+      <div class="auth-card" id="authCard">
+
+        <!-- FRONT: Login -->
+        <form class="auth-face" id="loginForm" novalidate>
+          <h2>Welcome back 🍰</h2>
+          <p class="sub">Log in to track orders and checkout faster.</p>
+          <div class="field"><label for="loginEmail">Email</label><input type="email" id="loginEmail" autocomplete="email"><span class="err"></span></div>
+          <div class="field"><label for="loginPass">Password</label>
+            <div class="pw-wrap"><input type="password" id="loginPass" autocomplete="current-password"><button type="button" class="toggle-pw" aria-label="Show password"><i class="fa-regular fa-eye"></i></button></div>
+            <span class="err"></span></div>
+          <button class="btn btn-primary btn-block" type="submit">Log in</button>
+          <p class="auth-switch">New to Sweet Bakes? <button type="button" data-flip>Create an account</button></p>
+        </form>
+
+        <!-- BACK: Signup -->
+        <form class="auth-face back" id="signupForm" novalidate>
+          <h2>Join the sweet side ✨</h2>
+          <p class="sub">Get 10% off your first order.</p>
+          <div class="field"><label for="suName">Full name</label><input id="suName" autocomplete="name"><span class="err"></span></div>
+          <div class="field"><label for="suEmail">Email</label><input type="email" id="suEmail" autocomplete="email"><span class="err"></span></div>
+          <div class="field"><label for="suPass">Password</label>
+            <div class="pw-wrap"><input type="password" id="suPass" autocomplete="new-password" placeholder="At least 6 characters"><button type="button" class="toggle-pw" aria-label="Show password"><i class="fa-regular fa-eye"></i></button></div>
+            <span class="err"></span></div>
+          <button class="btn btn-primary btn-block" type="submit">Create account</button>
+          <p class="auth-switch">Already have an account? <button type="button" data-flip>Log in</button></p>
+        </form>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

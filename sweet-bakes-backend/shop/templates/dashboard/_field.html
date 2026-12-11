@@ -1,0 +1,11 @@
+{# Draws one form field: label, input, help text and errors #}
+<div class="field {% if field.errors %}has-error{% endif %} {{ extra_class }}">
+  {% if field.field.widget.input_type == 'checkbox' %}
+    <label class="check">{{ field }} <span class="slider"></span> <span>{{ field.label }}</span></label>
+  {% else %}
+    <label for="{{ field.id_for_label }}"><span>{{ field.label }}{% if field.field.required %} <b class="req">*</b>{% endif %}</span></label>
+    {{ field }}
+  {% endif %}
+  {% if field.help_text %}<small class="help">{{ field.help_text }}</small>{% endif %}
+  {% for e in field.errors %}<small class="error"><i class="fa-solid fa-circle-exclamation"></i> {{ e }}</small>{% endfor %}
+</div>

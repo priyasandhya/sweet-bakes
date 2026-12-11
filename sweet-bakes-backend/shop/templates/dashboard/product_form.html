@@ -1,0 +1,105 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block heading %}{{ title }}{% endblock %}
+{% block subheading %}{% if product %}Changes appear on the website as soon as you save{% else %}Fill in the details. The preview shows how it will look in the shop{% endif %}{% endblock %}
+{% block actions %}<a href="{% url 'dashboard:home' %}" class="btn btn-ghost"><i class="fa-solid fa-arrow-left"></i> Back</a>{% endblock %}
+
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="editor" novalidate>
+  {% csrf_token %}
+  <div class="panel form-panel">
+    {% if form.non_field_errors %}<div class="alert">{{ form.non_field_errors|join:' ' }}</div>{% endif %}
+    {% if form.errors %}<div class="alert"><i class="fa-solid fa-triangle-exclamation"></i> Please fix the fields marked in red.</div>{% endif %}
+
+    <h3><i class="fa-solid fa-circle-info"></i> Basic details</h3>
+    <div class="grid-2">
+      {% include 'dashboard/_field.html' with field=form.name extra_class='span-2' %}
+      {% include 'dashboard/_field.html' with field=form.category %}
+      {% include 'dashboard/_field.html' with field=form.tag %}
+      {% include 'dashboard/_field.html' with field=form.description extra_class='span-2' %}
+    </div>
+
+    <h3><i class="fa-solid fa-indian-rupee-sign"></i> Pricing</h3>
+    <div class="grid-2">
+      {% include 'dashboard/_field.html' with field=form.price %}
+      {% include 'dashboard/_field.html' with field=form.mrp %}
+      {% include 'dashboard/_field.html' with field=form.by_weight extra_class='span-2' %}
+    </div>
+
+    <h3><i class="fa-regular fa-image"></i> Photo</h3>
+    <label class="dropzone {% if form.image.errors %}has-error{% endif %}" for="id_image" id="dropzone">
+      <i class="fa-solid fa-cloud-arrow-up"></i>
+      <span><b>Click to choose a photo</b> or drag it here<br><small>JPG, PNG or WEBP · max 5 MB · square photos look best</small></span>
+      <input type="file" name="image" id="id_image" accept="image/*" {% if not product %}required{% endif %}>
+    </label>
+    {% for e in form.image.errors %}<small class="error"><i class="fa-solid fa-circle-exclamation"></i> {{ e }}</small>{% endfor %}
+    {% if product %}<small class="help">Leave empty to keep the current photo.</small>{% endif %}
+
+    <h3><i class="fa-solid fa-star"></i> Reviews &amp; visibility</h3>
+    <div class="grid-2">
+      {% include 'dashboard/_field.html' with field=form.rating %}
+      {% include 'dashboard/_field.html' with field=form.reviews %}
+      {% include 'dashboard/_field.html' with field=form.is_active extra_class='span-2' %}
+    </div>
+
+    <div class="form-actions">
+      {% if product %}<a href="{% url 'dashboard:product-delete' product.pk %}" class="btn btn-danger-ghost"><i class="fa-solid fa-trash-can"></i> Delete</a>{% endif %}
+      <a href="{% url 'dashboard:home' %}" class="btn btn-ghost">Cancel</a>
+      <button class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i> {% if product %}Save changes{% else %}Add product{% endif %}</button>
+    </div>
+  </div>
+
+  <!-- Live preview: looks like the product card on the website -->
+  <aside class="preview">
+    <span class="preview-label"><i class="fa-solid fa-eye"></i> Live preview</span>
+    <article class="card-preview" id="cardPreview">
+      <div class="img">
+        <span class="badge" id="pvTag" {% if not form.tag.value %}hidden{% endif %}>{{ form.tag.value }}</span>
+        <img id="pvImg" src="{% if product %}{{ product.image.url }}{% endif %}" alt="" {% if not product %}hidden{% endif %}>
+        <div class="img-empty" id="pvEmpty" {% if product %}hidden{% endif %}><i class="fa-regular fa-image"></i><span>Your photo appears here</span></div>
+      </div>
+      <div class="info">
+        <h4 id="pvName">{{ form.name.value|default:'Product name' }}</h4>
+        <div class="rating-row"><span class="rating" id="pvRating">{{ form.rating.value|default:'4.5' }} ★</span> <small id="pvReviews">{{ form.reviews.value|default:'0' }} reviews</small></div>
+        <div class="price-row"><span><b id="pvPrice">₹{{ form.price.value|default:'0' }}</b> <s id="pvMrp">₹{{ form.mrp.value|default:'0' }}</s></span><span class="plus"><i class="fa-solid fa-plus"></i></span></div>
+      </div>
+    </article>
+    <p class="preview-note" id="pvHidden" {% if form.is_active.value %}hidden{% endif %}><i class="fa-solid fa-eye-slash"></i> Hidden: customers won't see this product.</p>
+  </aside>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  /* Update the preview card while typing */
+  const $ = (id) => document.getElementById(id);
+  const bind = (inputId, fn) => { const el = $(inputId); if (el) { el.addEventListener('input', fn); el.addEventListener('change', fn); } };
+  bind('id_name', (e) => ($('pvName').textContent = e.target.value || 'Product name'));
+  bind('id_price', (e) => ($('pvPrice').textContent = '₹' + (e.target.value || 0)));
+  bind('id_mrp', (e) => ($('pvMrp').textContent = '₹' + (e.target.value || 0)));
+  bind('id_rating', (e) => ($('pvRating').textContent = (e.target.value || 0) + ' ★'));
+  bind('id_reviews', (e) => ($('pvReviews').textContent = (e.target.value || 0) + ' reviews'));
+  bind('id_tag', (e) => { $('pvTag').textContent = e.target.value; $('pvTag').hidden = !e.target.value; });
+  bind('id_is_active', (e) => ($('pvHidden').hidden = e.target.checked));
+
+  /* Photo: show the chosen file instantly + drag & drop */
+  const fileInput = $('id_image'), drop = $('dropzone');
+  function showFile(file) {
+    if (!file) return;
+    $('pvImg').src = URL.createObjectURL(file); $('pvImg').hidden = false; $('pvEmpty').hidden = true;
+    drop.querySelector('span').innerHTML = `<b>${file.name}</b><br><small>${(file.size / 1024 / 1024).toFixed(2)} MB · click to change</small>`;
+    drop.classList.add('chosen');
+    $('cardPreview').animate([{ transform: 'rotateY(-25deg) scale(.95)' }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.22,1,.36,1)' });
+  }
+  fileInput.addEventListener('change', () => showFile(fileInput.files[0]));
+  ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('drag'); }));
+  ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('drag'); }));
+  drop.addEventListener('drop', (e) => { if (e.dataTransfer.files[0]) { fileInput.files = e.dataTransfer.files; showFile(fileInput.files[0]); } });
+
+  /* 3D tilt on the preview card */
+  const card = $('cardPreview');
+  card.addEventListener('pointermove', (e) => { const r = card.getBoundingClientRect();
+    card.style.transform = `perspective(900px) rotateY(${((e.clientX - r.left) / r.width - .5) * 16}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 16}deg)`; });
+  card.addEventListener('pointerleave', () => (card.style.transform = ''));
+</script>
+{% endblock %}

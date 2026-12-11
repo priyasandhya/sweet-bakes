@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Bakes | Freshly Baked Cakes Delivered</title>
+  <meta name="description" content="Order fresh cakes, theme cakes, desserts and cookies online. Same-day delivery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+
+  <!-- ============ HERO (your section1, now with a live 3D cake) ============ -->
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow"><i class="fa-solid fa-wheat-awn"></i> Freshly baked · Same-day delivery</span>
+        <h1 id="heroTitle">A Beautiful Wish Becomes <em>Magic</em></h1>
+        <p class="lead reveal" style="--d:.9s">Enjoy our freshly baked cakes, made with rich Belgian chocolate and delicious cream, delivered to your door in as little as 2 hours.</p>
+        <div class="hero-buttons reveal" style="--d:1.05s">
+          <a href="shop.html" class="btn btn-primary"><i class="fa-solid fa-bag-shopping"></i> Order Now</a>
+          <a href="custom-cake.html" class="btn btn-outline"><i class="fa-solid fa-wand-magic-sparkles"></i> Design Your Cake</a>
+        </div>
+        <div class="hero-stats reveal" style="--d:1.2s">
+          <div><strong data-count="50000">0</strong><span>Happy customers</span></div>
+          <div><strong data-count="120">0</strong><span>Cake designs</span></div>
+          <div><strong data-count="2">0</strong><span>Hour delivery</span></div>
+        </div>
+      </div>
+      <div class="hero-3d" id="hero3d">
+        <div class="hero-fallback"></div>
+        <span class="hint"><i class="fa-solid fa-hand-pointer"></i> Drag to spin the cake</span>
+      </div>
+    </div>
+    <div class="scroll-down"></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Birthday <i class="fa-solid fa-star"></i> Anniversary <i class="fa-solid fa-star"></i> Wedding <i class="fa-solid fa-star"></i> Baby Shower <i class="fa-solid fa-star"></i> Corporate <i class="fa-solid fa-star"></i> Just Because <i class="fa-solid fa-star"></i></span>
+      <span>Birthday <i class="fa-solid fa-star"></i> Anniversary <i class="fa-solid fa-star"></i> Wedding <i class="fa-solid fa-star"></i> Baby Shower <i class="fa-solid fa-star"></i> Corporate <i class="fa-solid fa-star"></i> Just Because <i class="fa-solid fa-star"></i></span>
+    </div>
+  </div>
+
+  <!-- ============ EXPLORE OUR CAKES (your section2 + container1) ============ -->
+  <section>
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="tag">Explore our cakes</span>
+        <h2>Where Every Cake Creates a Sweet Memory!</h2>
+        <p>Pick a category and find your perfect treat</p>
+      </div>
+      <div class="category-grid">
+        <a href="shop.html?cat=cakes" class="category-card tilt reveal" style="--d:0s"><img src="images/bake3.jpg" alt="Chocolate cake"><div class="overlay"><h3>Chocolate Cakes</h3><span>Shop now <i class="fa-solid fa-arrow-right"></i></span></div><span class="glare"></span></a>
+        <a href="shop.html?cat=theme" class="category-card tilt reveal" style="--d:.08s"><img src="images/customisedcake.jpg" alt="Customised cake"><div class="overlay"><h3>Customised Cakes</h3><span>Shop now <i class="fa-solid fa-arrow-right"></i></span></div><span class="glare"></span></a>
+        <a href="shop.html?q=chocolava" class="category-card tilt reveal" style="--d:.16s"><img src="images/chocolava.jpg" alt="Chocolava"><div class="overlay"><h3>Chocolava</h3><span>Shop now <i class="fa-solid fa-arrow-right"></i></span></div><span class="glare"></span></a>
+        <a href="shop.html?q=cupcake" class="category-card tilt reveal" style="--d:.24s"><img src="images/cupcakes.jpg" alt="Cupcakes"><div class="overlay"><h3>Cup Cakes</h3><span>Shop now <i class="fa-solid fa-arrow-right"></i></span></div><span class="glare"></span></a>
+        <a href="shop.html?cat=desserts" class="category-card tilt reveal" style="--d:.32s"><img src="images/deserts.jpg" alt="Desserts"><div class="overlay"><h3>Desserts</h3><span>Shop now <i class="fa-solid fa-arrow-right"></i></span></div><span class="glare"></span></a>
+        <a href="shop.html?cat=cookies" class="category-card tilt reveal" style="--d:.4s"><img src="images/cookies.jpg" alt="Cookies"><div class="overlay"><h3>Cookies</h3><span>Shop now <i class="fa-solid fa-arrow-right"></i></span></div><span class="glare"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BESTSELLERS (new: real products you can add to cart) ============ -->
+  <section class="blush-section">
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="tag">Customer favourites</span>
+        <h2>Bestsellers This Week</h2>
+        <p>Loved by thousands. Tap a cake for a quick view.</p>
+      </div>
+      <div class="product-grid" id="bestsellers"></div>
+      <div style="text-align:center;margin-top:3rem" class="reveal"><a href="shop.html" class="btn btn-dark">View all treats <i class="fa-solid fa-arrow-right"></i></a></div>
+    </div>
+  </section>
+
+  <!-- ============ TASTE THE MAGIC: 3D carousel (your section3 + container2) ============ -->
+  <section class="dark-section" id="magic">
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="tag" style="color:var(--bisque)">Taste the magic</span>
+        <h2>Signature Flavours</h2>
+        <p>Drag or use the arrows to spin the carousel</p>
+      </div>
+      <div class="carousel-3d" id="carousel">
+        <div class="carousel-ring" id="ring">
+          <div class="carousel-item" data-quick="2"><img src="images/redvelvet.jpg" alt=""><h3>Red Velvet</h3></div>
+          <div class="carousel-item" data-quick="6"><img src="images/dreamcake.jpg" alt=""><h3>Dream Cake</h3></div>
+          <div class="carousel-item" data-quick="9"><img src="images/minicheesecake.jpg" alt=""><h3>Mini Cheese Cake</h3></div>
+          <div class="carousel-item" data-quick="3"><img src="images/strawberry.jpg" alt=""><h3>Strawberry Flavoured</h3></div>
+          <div class="carousel-item" data-quick="4"><img src="images/bake2.jpg" alt=""><h3>Choco Ball Cake</h3></div>
+          <div class="carousel-item" data-quick="1"><img src="images/bake3.jpg" alt=""><h3>Chocolate Truffle</h3></div>
+          <div class="carousel-item" data-quick="5"><img src="images/chocolava.jpg" alt=""><h3>Chocolava</h3></div>
+        </div>
+      </div>
+      <div class="carousel-controls">
+        <button id="prevBtn" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+        <button id="nextBtn" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ORDER YOUR CUSTOM CAKE (your section4 + section5) ============ -->
+  <section class="promo">
+    <div class="container promo-grid">
+      <div class="reveal reveal-left">
+        <span class="section-title" style="margin:0"><span class="tag">You dream it, we bake it…</span></span>
+        <h2>Order Your Custom Cake</h2>
+        <p>Choose the shape, layers, flavour, drip and toppings, and watch your cake come to life in 3D before you order.</p>
+        <ul class="promo-list">
+          <li><i class="fa-solid fa-circle-check"></i> 1 to 3 tiers, round or square</li>
+          <li><i class="fa-solid fa-circle-check"></i> 5 flavours · 5 drip colours · eggless option</li>
+          <li><i class="fa-solid fa-circle-check"></i> Personal message written on top</li>
+        </ul>
+        <a href="custom-cake.html" class="btn btn-primary"><i class="fa-solid fa-wand-magic-sparkles"></i> Start Designing</a>
+      </div>
+      <div class="promo-visual reveal reveal-right">
+        <div class="stack">
+          <img src="images/dreamcake.jpg" alt="">
+          <img src="images/strawberry.jpg" alt="">
+          <img src="images/customisedcake.jpg" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY US: flip cards (your container3) ============ -->
+  <section class="blush-section" id="why">
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="tag">Why Sweet Bakes</span>
+        <h2>Baked With Love, Delivered With Care</h2>
+        <p>Hover a card to flip it</p>
+      </div>
+      <div class="flip-grid">
+        <div class="flip-card reveal" tabindex="0" style="--d:0s"><div class="flip-inner">
+          <div class="flip-face flip-front"><img src="images/truck.jpg" alt=""><h3>On-Time Delivery</h3><small>Sweetness delivered right on time <i class="fa-solid fa-rotate"></i></small></div>
+          <div class="flip-face flip-back"><i class="fa-solid fa-truck-fast"></i><h3>2-Hour Delivery</h3><p>Same-day and midnight delivery across the city, with live order updates.</p></div>
+        </div></div>
+        <div class="flip-card reveal" tabindex="0" style="--d:.12s"><div class="flip-inner">
+          <div class="flip-face flip-front"><img src="images/cakeanimated2.jpg" alt=""><h3>Baked Fresh</h3><small>Baked with love, decorated with happiness <i class="fa-solid fa-rotate"></i></small></div>
+          <div class="flip-face flip-back"><i class="fa-solid fa-fire-burner"></i><h3>Fresh Every Day</h3><p>Every cake is baked only after you order. No preservatives, ever.</p></div>
+        </div></div>
+        <div class="flip-card reveal" tabindex="0" style="--d:.24s"><div class="flip-inner">
+          <div class="flip-face flip-front"><img src="images/gift.jpg" alt=""><h3>More Designs</h3><small>Making every celebration sweeter <i class="fa-solid fa-rotate"></i></small></div>
+          <div class="flip-face flip-back"><i class="fa-solid fa-gift"></i><h3>120+ Designs</h3><p>Theme cakes, photo cakes, gift hampers and combos for every occasion.</p></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="testimonials">
+    <div class="section-title reveal">
+      <span class="tag">Sweet words</span>
+      <h2>What Our Customers Say</h2>
+    </div>
+    <div class="testi-track" id="testiTrack"></div>
+  </section>
+
+  <!-- ============ NEWSLETTER ============ -->
+  <section style="padding-top:0">
+    <div class="container">
+      <div class="newsletter reveal reveal-zoom" id="newsletterBox">
+        <h2>Get 10% Off Your First Order</h2>
+        <p>Join our sweet list for offers, new flavours and baking tips.</p>
+        <form id="newsletterForm">
+          <input type="email" placeholder="Your email address" required aria-label="Email">
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cake3d.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

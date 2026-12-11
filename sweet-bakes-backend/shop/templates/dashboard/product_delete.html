@@ -1,0 +1,20 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Delete {{ product.name }}{% endblock %}
+{% block heading %}Delete product{% endblock %}
+{% block subheading %}Please confirm{% endblock %}
+
+{% block content %}
+<div class="panel confirm">
+  <img src="{{ product.image.url }}" alt="">
+  <div>
+    <h2>Delete “{{ product.name }}”?</h2>
+    <p>This removes the product and its photo for good. It can't be undone.</p>
+    <p class="muted"><i class="fa-solid fa-lightbulb"></i> Only want to take it off the shop for a while? Turn off <b>Visible on website</b> instead.</p>
+    <form method="post" class="form-actions">
+      {% csrf_token %}
+      <a href="{% url 'dashboard:home' %}" class="btn btn-ghost">Cancel</a>
+      <button class="btn btn-danger" type="submit"><i class="fa-solid fa-trash-can"></i> Yes, delete it</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

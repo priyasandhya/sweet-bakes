@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Your Cake in 3D | Sweet Bakes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="custom">
+
+  <div class="page-banner" id="banner">
+    <h1>Design Your Dream Cake</h1>
+    <p class="breadcrumb"><a href="index.html">Home</a> / Custom Cake</p>
+  </div>
+
+  <section style="padding-top:3rem">
+    <div class="container builder">
+      <!-- Live 3D preview -->
+      <div class="builder-preview reveal reveal-left" id="preview">
+        <span class="preview-label"><i class="fa-solid fa-cube"></i> Live 3D preview · drag to rotate</span>
+        <div class="hero-fallback" style="background-image:url('images/customisedcake.jpg')"></div>
+        <div class="preview-msg" id="previewMsg"></div>
+      </div>
+
+      <!-- Options -->
+      <div class="builder-panel reveal reveal-right">
+        <div class="step"><h4><span class="num">1</span> Shape</h4><div class="options" data-group="shape"></div></div>
+        <div class="step"><h4><span class="num">2</span> Number of tiers</h4><div class="options" data-group="tiers"></div></div>
+        <div class="step"><h4><span class="num">3</span> Flavour</h4><div class="options" data-group="flavour"></div></div>
+        <div class="step"><h4><span class="num">4</span> Drip / glaze</h4><div class="options" data-group="drip"></div></div>
+        <div class="step"><h4><span class="num">5</span> Toppings <small style="font-weight:400;color:var(--muted)">(choose many)</small></h4><div class="options" data-group="toppings"></div></div>
+        <div class="step">
+          <h4><span class="num">6</span> Final touches</h4>
+          <div class="form-grid">
+            <div class="field full"><label for="msg">Message on the cake</label><input id="msg" maxlength="24" placeholder="Happy Birthday!"></div>
+            <div class="field"><label for="date">Delivery date</label><input type="date" id="date"></div>
+            <div class="field" style="justify-content:flex-end"><label class="switch"><input type="checkbox" id="eggless"> Eggless (+₹100)</label></div>
+          </div>
+        </div>
+        <div class="builder-total">
+          <div><small style="color:var(--muted)">Total price</small><br><strong id="total">₹0</strong><br><small id="weightInfo" style="color:var(--muted)"></small></div>
+          <button class="btn btn-primary" id="addCustom"><i class="fa-solid fa-bag-shopping"></i> Add to cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cake3d.js"></script>
+  <script src="js/custom.js"></script>
+</body>
+</html>

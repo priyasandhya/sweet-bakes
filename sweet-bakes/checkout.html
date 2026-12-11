@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Sweet Bakes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="checkout">
+
+  <div class="page-banner">
+    <h1>Checkout</h1>
+    <p class="breadcrumb"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / Checkout</p>
+  </div>
+
+  <section style="padding-top:3rem">
+    <form class="container checkout-grid" id="checkoutForm" novalidate>
+      <div style="display:grid;gap:2rem">
+        <div class="card reveal">
+          <h3><i class="fa-solid fa-location-dot"></i> Delivery details</h3>
+          <div class="form-grid">
+            <div class="field"><label for="name">Full name</label><input id="name" autocomplete="name"><span class="err"></span></div>
+            <div class="field"><label for="phone">Mobile number</label><input id="phone" inputmode="numeric" maxlength="10" placeholder="10-digit number" autocomplete="tel"><span class="err"></span></div>
+            <div class="field full"><label for="address">Address</label><textarea id="address" rows="2" autocomplete="street-address"></textarea><span class="err"></span></div>
+            <div class="field"><label for="city">City</label><input id="city" autocomplete="address-level2"><span class="err"></span></div>
+            <div class="field"><label for="pincode">Pincode</label><input id="pincode" inputmode="numeric" maxlength="6" autocomplete="postal-code"><span class="err"></span></div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <h3><i class="fa-regular fa-calendar"></i> Delivery slot</h3>
+          <div class="form-grid">
+            <div class="field"><label for="ddate">Date</label><input type="date" id="ddate"><span class="err"></span></div>
+            <div class="field"><label for="slot">Time</label>
+              <select id="slot">
+                <option>09:00 – 12:00 (Morning)</option><option>12:00 – 15:00 (Afternoon)</option>
+                <option>15:00 – 18:00 (Evening)</option><option>18:00 – 21:00 (Night)</option>
+                <option>23:30 – 00:00 (Midnight surprise +₹99)</option>
+              </select><span class="err"></span></div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <h3><i class="fa-solid fa-wallet"></i> Payment method</h3>
+          <div class="pay-options">
+            <label class="pay-option"><input type="radio" name="pay" value="Cash on Delivery" checked> <i class="fa-solid fa-money-bill-wave"></i> Cash on Delivery</label>
+            <label class="pay-option"><input type="radio" name="pay" value="UPI"> <i class="fa-solid fa-mobile-screen"></i> UPI (Google Pay / PhonePe / Paytm)</label>
+            <label class="pay-option"><input type="radio" name="pay" value="Card"> <i class="fa-regular fa-credit-card"></i> Credit / Debit card</label>
+          </div>
+          <p class="note" style="margin-top:1rem"><i class="fa-solid fa-circle-info"></i> Demo website: no real payment is taken. A real payment gateway (e.g. Razorpay) will be added with the Python backend.</p>
+        </div>
+      </div>
+
+      <aside class="card reveal reveal-right" style="position:sticky;top:90px">
+        <h3><i class="fa-solid fa-receipt"></i> Order summary</h3>
+        <div id="summaryItems"></div>
+        <div class="coupon"><input id="coupon" placeholder="Coupon code" aria-label="Coupon code"><button type="button" class="btn btn-dark" id="applyCoupon" style="padding:.6rem 1.2rem">Apply</button></div>
+        <p class="note" id="couponMsg">Try <b>SWEET10</b> for 10% off</p>
+        <div id="summaryTotals"></div>
+        <button class="btn btn-primary btn-block" type="submit" style="margin-top:1rem" id="placeBtn"><i class="fa-solid fa-lock"></i> Place order</button>
+      </aside>
+    </form>
+  </section>
+
+  <div class="success" id="success">
+    <div class="success-box">
+      <div class="check"><i class="fa-solid fa-check"></i></div>
+      <h2>Order placed!</h2>
+      <p style="color:var(--muted);margin:.6rem 0 1.2rem" id="successText"></p>
+      <a href="index.html" class="btn btn-primary">Back to home</a>
+    </div>
+  </div>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>
